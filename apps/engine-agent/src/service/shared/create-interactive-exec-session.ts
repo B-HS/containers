@@ -1,4 +1,4 @@
-import type { WSContext } from 'hono/ws'
+import type { WSContext, WSEvents } from 'hono/ws'
 import { interactiveExecClientMessageSchema } from '@containers/contracts/engine-control'
 import type { InteractiveExecService } from '../domain/create-interactive-exec-service'
 import { createInteractiveExecSessionGuard } from './create-interactive-exec-session-guard'
@@ -31,7 +31,7 @@ type AttachedSocket = Awaited<ReturnType<InteractiveExecService['attach']>>['soc
 
 export type InteractiveExecSessionHandlers = {
     onClose: () => void
-    onMessage: (event: MessageEvent<unknown>, websocket: WSContext) => void
+    onMessage: NonNullable<WSEvents['onMessage']>
     onOpen: (event: Event, websocket: WSContext) => void
 }
 

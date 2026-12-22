@@ -12,7 +12,7 @@
     "dependencies": {
         "@containers/config": "workspace:*",
         "@containers/contracts": "workspace:*",
-        "hono": "4.13.16",
+        "hono": "4.13.27",
         "zod": "4.6.6"
     }
 }
